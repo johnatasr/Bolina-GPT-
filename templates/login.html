@@ -1,0 +1,142 @@
+{{ define "styles" }}
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-box {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(230, 128, 165, 0.2);
+    max-width: 450px;
+    width: 100%;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-logo {
+    max-width: 120px;
+    margin: 0 auto 20px;
+    display: block;
+}
+
+.login-title {
+    color: var(--bolina-pink);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    color: #666;
+    font-size: 16px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--bolina-light-pink);
+}
+
+.tab {
+    flex: 1;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.3s ease;
+}
+
+.tab.active {
+    color: var(--bolina-pink);
+    border-bottom-color: var(--bolina-pink);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+{{ end }}
+
+{{ define "content" }}
+<div class="login-container">
+    <div class="login-box">
+        <div class="login-header">
+            <img src="/static/images/bolina-logo.jpeg" alt="Bolina" class="login-logo">
+            <h1 class="login-title">Welcome to Bolina</h1>
+            <p class="login-subtitle">The World's Worst AI Assistant!</p>
+        </div>
+
+        {{ if .Error }}
+        <div class="error">{{ .Error }}</div>
+        {{ end }}
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('register')">Create Account</button>
+            <button class="tab" onclick="switchTab('login')">Access with Token</button>
+        </div>
+
+        <div id="register" class="tab-content active">
+            <form method="POST" action="/register">
+                <div class="form-group">
+                    <label class="form-label" for="name">Name</label>
+                    <input type="text" id="name" name="name" class="input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" name="email" class="input" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+            </form>
+            <p style="margin-top: 16px; text-align: center; color: #666; font-size: 14px;">
+                Your unique access token will be displayed after registration
+            </p>
+        </div>
+
+        <div id="login" class="tab-content">
+            <form method="POST" action="/login">
+                <div class="form-group">
+                    <label class="form-label" for="token">Access Token</label>
+                    <input type="text" id="token" name="token" class="input" required placeholder="Enter your UUID token">
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Access Chat</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+        event.target.classList.add('active');
+        document.getElementById(tabName).classList.add('active');
+    }
+</script>
+{{ end }}

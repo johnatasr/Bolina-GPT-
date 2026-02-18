@@ -1,0 +1,15 @@
+{{ if eq .Message.Role "user" }}
+<div class="message message-user">
+    <div class="message-content">
+        {{ .Message.Content }}
+        <div class="message-time">{{ .Message.CreatedAt.Format "15:04" }}</div>
+    </div>
+</div>
+{{ else }}
+<div class="message message-assistant">
+    <div class="message-content">
+        {{ .Message.Content }}
+        <div class="message-time">{{ .Message.CreatedAt.Format "15:04" }}</div>
+    </div>
+</div>
+{{ end }}

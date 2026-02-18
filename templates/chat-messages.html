@@ -1,0 +1,51 @@
+<div class="chat-header">
+    <h2>{{ .Session.Title }}</h2>
+</div>
+
+<div class="chat-messages" id="messages">
+    {{ if .Messages }}
+        {{ range .Messages }}
+            {{ if eq .Role "user" }}
+            <div class="message message-user">
+                <div class="message-content">
+                    {{ .Content }}
+                    <div class="message-time">{{ .CreatedAt.Format "15:04" }}</div>
+                </div>
+            </div>
+            {{ else }}
+            <div class="message message-assistant">
+                <div class="message-content">
+                    {{ .Content }}
+                    <div class="message-time">{{ .CreatedAt.Format "15:04" }}</div>
+                </div>
+            </div>
+            {{ end }}
+        {{ end }}
+    {{ else }}
+        <div class="welcome-screen" style="height: auto;">
+            <p style="color: var(--bolina-pink); font-size: 20px; font-weight: 600; margin-bottom: 12px;">
+                Ready to get some hilariously wrong answers?
+            </p>
+            <p style="color: #666; font-size: 16px;">
+                Type your question below and watch Bolina work its magic!
+            </p>
+        </div>
+    {{ end }}
+</div>
+
+<div class="chat-input-container">
+    <form class="chat-input-form"
+          hx-post="/chat/send"
+          hx-target="#messages"
+          hx-swap="beforeend"
+          hx-on::after-request="this.reset(); document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight; startPolling('{{ .Session.ID }}')">
+        <input type="hidden" name="session_id" value="{{ .Session.ID }}">
+        <input type="text"
+               name="message"
+               class="input chat-input"
+               placeholder="Ask me anything (and get the wrong answer)..."
+               required
+               autocomplete="off">
+        <button type="submit" class="btn send-btn">Send</button>
+    </form>
+</div>

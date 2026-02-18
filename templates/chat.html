@@ -1,0 +1,368 @@
+{{ define "styles" }}
+.chat-container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    background: white;
+    border-right: 2px solid var(--bolina-light-pink);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 2px solid var(--bolina-light-pink);
+    background: var(--bolina-white);
+}
+
+.sidebar-logo {
+    max-width: 100px;
+    margin-bottom: 12px;
+}
+
+.new-chat-btn {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.chat-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+.chat-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: var(--bolina-white);
+    border: 2px solid var(--bolina-light-pink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    color: #333;
+    display: block;
+}
+
+.chat-item:hover {
+    background: var(--bolina-light-pink);
+    transform: translateX(4px);
+}
+
+.chat-item-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-item-date {
+    font-size: 12px;
+    color: #666;
+}
+
+.sidebar-footer {
+    padding: 16px;
+    border-top: 2px solid var(--bolina-light-pink);
+    background: var(--bolina-white);
+}
+
+.user-info {
+    margin-bottom: 12px;
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--bolina-pink);
+    margin-bottom: 4px;
+}
+
+.user-email {
+    font-size: 13px;
+    color: #666;
+}
+
+.logout-btn {
+    width: 100%;
+    background: #666;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.logout-btn:hover {
+    background: #555;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    padding: 20px 24px;
+    background: white;
+    border-bottom: 2px solid var(--bolina-light-pink);
+}
+
+.chat-header h2 {
+    color: var(--bolina-pink);
+    font-size: 24px;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    background: linear-gradient(135deg, var(--bolina-light-pink) 0%, var(--bolina-white) 100%);
+}
+
+.message {
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-user {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.message-assistant {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.message-content {
+    max-width: 70%;
+    padding: 16px 20px;
+    border-radius: 12px;
+    word-wrap: break-word;
+}
+
+.message-user .message-content {
+    background: var(--bolina-pink);
+    color: white;
+}
+
+.message-assistant .message-content {
+    background: white;
+    color: #333;
+    border: 2px solid var(--bolina-light-pink);
+}
+
+.message-time {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 6px;
+}
+
+.message-assistant .message-time {
+    color: #999;
+}
+
+.chat-input-container {
+    padding: 20px 24px;
+    background: white;
+    border-top: 2px solid var(--bolina-light-pink);
+}
+
+.chat-input-form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.chat-input {
+    flex: 1;
+}
+
+.send-btn {
+    padding: 12px 32px;
+}
+
+.welcome-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    padding: 40px;
+}
+
+.welcome-logo {
+    max-width: 200px;
+    margin-bottom: 32px;
+}
+
+.welcome-title {
+    color: var(--bolina-pink);
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.welcome-subtitle {
+    color: #666;
+    font-size: 20px;
+    margin-bottom: 32px;
+}
+
+.welcome-tips {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 600px;
+    text-align: left;
+    border: 2px solid var(--bolina-light-pink);
+}
+
+.welcome-tips h3 {
+    color: var(--bolina-pink);
+    margin-bottom: 16px;
+}
+
+.welcome-tips ul {
+    list-style: none;
+    padding: 0;
+}
+
+.welcome-tips li {
+    padding: 8px 0;
+    color: #666;
+}
+
+.welcome-tips li:before {
+    content: "💩 ";
+    margin-right: 8px;
+}
+
+.htmx-indicator {
+    display: none;
+}
+
+.htmx-request .htmx-indicator {
+    display: inline;
+}
+
+.llm-warning {
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    color: #856404;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+{{ end }}
+
+{{ define "content" }}
+<div class="chat-container">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="/static/images/bolina-logo.jpeg" alt="Bolina" class="sidebar-logo">
+            <button class="btn new-chat-btn"
+                    hx-post="/chat/new"
+                    hx-trigger="click">
+                ➕ New Chat
+            </button>
+        </div>
+
+        <div class="chat-list">
+            {{ if .ChatSessions }}
+                {{ range .ChatSessions }}
+                <a href="/chat?session={{ .ID }}" class="chat-item">
+                    <div class="chat-item-title">{{ .Title }}</div>
+                    <div class="chat-item-date">{{ .UpdatedAt.Format "Jan 02, 15:04" }}</div>
+                </a>
+                {{ end }}
+            {{ else }}
+                <p style="text-align: center; color: #999; padding: 20px;">No chats yet</p>
+            {{ end }}
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-name">{{ .User.Name }}</div>
+                <div class="user-email">{{ .User.Email }}</div>
+            </div>
+            <a href="/logout" class="btn logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content" id="chat-area">
+        {{ if not .LLMConfigured }}
+        <div style="padding: 20px;">
+            <div class="llm-warning">
+                <strong>⚠️ LLM Not Configured:</strong> Set OPENAI_API_KEY or OPENROUTER_API_KEY environment variable.
+                Using fallback responses for now.
+            </div>
+        </div>
+        {{ end }}
+
+        <div hx-get="/chat/session{{ if ne .Session.ID.String "00000000-0000-0000-0000-000000000000" }}?session={{ .Session.ID }}{{ end }}"
+             hx-trigger="load">
+            Loading...
+        </div>
+    </div>
+</div>
+
+<script>
+    let pollInterval;
+
+    function startPolling(sessionId) {
+        stopPolling();
+        pollInterval = setInterval(() => {
+            const messagesDiv = document.getElementById('messages');
+            if (messagesDiv) {
+                const lastMessage = messagesDiv.lastElementChild;
+                if (lastMessage && lastMessage.classList.contains('message-user')) {
+                    fetch(`/chat/poll?session_id=${sessionId}`)
+                        .then(response => {
+                            if (response.ok) {
+                                return response.text();
+                            }
+                        })
+                        .then(html => {
+                            if (html && html.trim()) {
+                                messagesDiv.insertAdjacentHTML('beforeend', html);
+                                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                                stopPolling();
+                            }
+                        });
+                }
+            }
+        }, 1000);
+    }
+
+    function stopPolling() {
+        if (pollInterval) {
+            clearInterval(pollInterval);
+            pollInterval = null;
+        }
+    }
+
+    document.body.addEventListener('htmx:afterRequest', (event) => {
+        const messagesDiv = document.getElementById('messages');
+        if (messagesDiv) {
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+    });
+</script>
+{{ end }}
